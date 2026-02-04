@@ -1,0 +1,14 @@
+{
+  "name": "agent-rental",
+  "version": "1.0.0",
+  "description": "Rent AI agents by the hour via x402",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["x402", "ai-agent", "rental", "openclaw"],
+  "author": "Bhavya Gor",
+  "license": "MIT"
+}

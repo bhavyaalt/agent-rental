@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Rental - x402</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 50px 0 30px;
+    }
+    
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #4ecdc4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    header p {
+      color: #888;
+      font-size: 1.15rem;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border: 1px solid #333;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 15px;
+    }
+    
+    .badge span {
+      color: #4ecdc4;
+    }
+    
+    .agent-card {
+      background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+      border: 1px solid #222;
+      border-radius: 20px;
+      padding: 35px;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .agent-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #4ecdc4);
+    }
+    
+    .agent-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .avatar {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    
+    .agent-header h2 {
+      font-size: 1.8rem;
+    }
+    
+    .agent-header .subtitle {
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    .description {
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    
+    .skill {
+      background: rgba(78, 205, 196, 0.1);
+      border: 1px solid rgba(78, 205, 196, 0.3);
+      color: #4ecdc4;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+    }
+    
+    .pricing-box {
+      background: #0a0a0a;
+      border: 1px solid #238636;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+    
+    .pricing-box .label {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    
+    .currency {
+      color: #4ecdc4;
+      font-size: 1.2rem;
+    }
+    
+    .period {
+      color: #666;
+      font-size: 1rem;
+    }
+    
+    .network-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+    
+    .network-info img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+    
+    .rent-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 18px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .rent-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    .rent-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .demo-note {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    
+    .demo-note a {
+      color: #667eea;
+      cursor: pointer;
+    }
+    
+    .status {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+    }
+    
+    .status.error {
+      color: #e74c3c;
+    }
+    
+    .how-it-works {
+      margin-top: 40px;
+      padding: 30px;
+      background: #111;
+      border-radius: 16px;
+      border: 1px solid #222;
+    }
+    
+    .how-it-works h3 {
+      margin-bottom: 20px;
+      color: #888;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .step {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .step-text {
+      color: #aaa;
+      line-height: 1.5;
+      padding-top: 3px;
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #444;
+      font-size: 0.85rem;
+    }
+    
+    footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Agent Rental</h1>
+      <p>Pay-per-hour access to AI agents</p>
+      <div class="badge">Powered by <span>x402 Protocol</span></div>
+    </header>
+    
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="avatar">🤖</div>
+        <div>
+          <h2 id="agent-name">Loading...</h2>
+          <div class="subtitle">AI Development Agent</div>
+        </div>
+      </div>
+      
+      <p class="description" id="agent-desc">Loading agent information...</p>
+      
+      <div class="skills" id="skills"></div>
+      
+      <div class="pricing-box">
+        <div class="label">Hourly Rate</div>
+        <div class="price-row">
+          <span class="price">$<span id="price">--</span></span>
+          <span class="currency">USDC</span>
+          <span class="period">/ hour</span>
+        </div>
+        <div class="network-info">
+          <svg width="20" height="20" viewBox="0 0 111 111" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="55.5" cy="55.5" r="55.5" fill="#0052FF"/>
+            <path d="M55.5 22L55.5 44.5M55.5 66.5V89M22 55.5H44.5M66.5 55.5H89" stroke="white" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <span id="network">Base Sepolia</span>
+        </div>
+        
+        <button class="rent-btn" id="rent-btn" onclick="startRental()">
+          🔓 Rent Now
+        </button>
+        
+        <div class="demo-note">
+          For testing: <a onclick="startDemoRental()">Skip payment (demo mode)</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="status" id="status"></div>
+    
+    <div class="how-it-works">
+      <h3>How it works</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Click "Rent Now" and pay with USDC via x402 protocol</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Get instant access to a sandboxed agent session</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Chat and use the agent's skills for your paid duration</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Session auto-expires when time runs out</div>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      Built with <a href="https://x402.org" target="_blank">x402</a> • 
+      <a href="https://github.com/coinbase/x402" target="_blank">GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    let agentInfo = null;
+    
+    // Load agent info on page load
+    loadAgentInfo();
+    
+    async function loadAgentInfo() {
+      try {
+        const res = await fetch('/agent/info');
+        agentInfo = await res.json();
+        
+        document.getElementById('agent-name').textContent = agentInfo.name;
+        document.getElementById('agent-desc').textContent = agentInfo.description;
+        document.getElementById('price').textContent = agentInfo.pricing.hourly;
+        document.getElementById('network').textContent = agentInfo.pricing.network;
+        
+        const skillsDiv = document.getElementById('skills');
+        skillsDiv.innerHTML = agentInfo.skills.map(s => 
+          `<span class="skill">${s}</span>`
+        ).join('');
+      } catch (err) {
+        showStatus('Failed to load agent info', true);
+      }
+    }
+    
+    async function startRental() {
+      const btn = document.getElementById('rent-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span> Processing...';
+      
+      try {
+        const res = await fetch('/rent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ hours: 1 })
+        });
+        
+        if (res.status === 402) {
+          const paymentInfo = await res.json();
+          showStatus(`
+            💰 Payment Required: ${paymentInfo.price} USDC<br>
+            <small>Send to: ${paymentInfo.payTo}</small><br>
+            <small style="color: #666;">x402 payment integration coming soon!</small>
+          `);
+          btn.disabled = false;
+          btn.innerHTML = '🔓 Rent Now';
+          return;
+        }
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showStatus('✅ Session created! Redirecting...');
+          setTimeout(() => {
+            window.location.href = data.chatUrl;
+          }, 500);
+        } else {
+          throw new Error(data.error || 'Failed to create session');
+        }
+      } catch (err) {
+        showStatus('Error: ' + err.message, true);
+        btn.disabled = false;
+        btn.innerHTML = '🔓 Rent Now';
+      }
+    }
+    
+    async function startDemoRental() {
+      const btn = document.getElementById('rent-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span> Starting demo...';
+      
+      try {
+        const res = await fetch('/rent', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'X-Demo': 'true'
+          },
+          body: JSON.stringify({ hours: 1 })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showStatus('✅ Demo session created! Redirecting...');
+          setTimeout(() => {
+            window.location.href = data.chatUrl;
+          }, 500);
+        } else {
+          throw new Error(data.error || 'Failed to create session');
+        }
+      } catch (err) {
+        showStatus('Error: ' + err.message, true);
+        btn.disabled = false;
+        btn.innerHTML = '🔓 Rent Now';
+      }
+    }
+    
+    function showStatus(msg, isError = false) {
+      const statusEl = document.getElementById('status');
+      statusEl.innerHTML = msg;
+      statusEl.className = 'status' + (isError ? ' error' : '');
+    }
+  </script>
+</body>
+</html>
